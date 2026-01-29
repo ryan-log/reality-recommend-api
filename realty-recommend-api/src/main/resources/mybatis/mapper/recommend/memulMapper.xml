@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="realty.recommend.domain.repository.mybatis.MemulMapper">
+    <select id="selectedMemul" resultType="map">
+        select * from KMS_staged_memul_for_custromrec_report where ${queryString} group by `단지코드`
+    </select>
+</mapper>

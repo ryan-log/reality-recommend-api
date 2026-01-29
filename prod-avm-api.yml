@@ -1,0 +1,15 @@
+version: '3.7'
+
+services:
+  avm-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: avm-api
+    container_name: avm-api
+    ports:
+      - "9001:8080"
+    environment:
+      - TZ=Asia/Seoul
+    restart: always
+
