@@ -1,7 +1,7 @@
 skdy:
   url: http://test.test
   sub-url: test-sub-url
-  user: user-token
+  user: ${SKDY_USER:}
   port: 8000
 
 spring:
@@ -19,7 +19,7 @@ spring:
     hikari:
       jdbc-url: jdbc:mariadb://localhost:3306/avmDB?characterEncoding=UTF-8&serverTimezone=KST
       username: root
-      password: root
+      password: ${DB_PASSWORD}
       driver-class-name: org.mariadb.jdbc.Driver
       maximum-pool-size: 60
       minimum-idle: 5
@@ -28,6 +28,6 @@ spring:
       max-lifetime: 600000
       pool-name: hikari-cp
 slack:
-  webhook-url: https://hooks.slack.com/services/slack-channel-url
-  token: slack-token
-  channel: channel-id
+  webhook-url: ${SLACK_WEBHOOK_URL:}
+  token: ${SLACK_TOKEN:}
+  channel: ${SLACK_CHANNEL:}

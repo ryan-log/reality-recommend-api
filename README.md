@@ -51,9 +51,23 @@
 - **Dev**: `application-docker.yml` (개발 서버 환경)
 - **Prod**: `application-prod.yml` (운영 서버 환경)
 
+### 환경변수
+DB 비밀번호와 외부 연동 값은 설정 파일에 두지 않고 환경변수로 받습니다. Docker Compose는 루트의 `.env`를 읽으므로 `.env.example`을 `.env`로 복사해 채웁니다. `.env`는 커밋하지 않습니다.
+
+| 변수 | 용도 | 필수 |
+| :--- | :--- | :---: |
+| `DB_PASSWORD` | MariaDB 비밀번호 | ✅ |
+| `SKDY_USER` | 외부 API Basic 인증 값 | |
+| `SLACK_TOKEN` | 에러 알림용 Slack Bot 토큰 | |
+| `SLACK_CHANNEL` | 에러 알림을 받을 Slack 채널 ID | |
+| `SLACK_WEBHOOK_URL` | Slack Incoming Webhook URL (테스트 코드에서만 사용) | |
+
+필수가 아닌 값은 비워 둬도 애플리케이션은 뜹니다. 그 경우 외부 API 인증과 Slack 알림만 동작하지 않습니다.
+
 ### 로컬 실행 방법
 ```bash
 cd realty-recommend-api
+export DB_PASSWORD=<로컬 DB 비밀번호>
 ./gradlew bootRun --args='--spring.profiles.active=local'
 ```
 

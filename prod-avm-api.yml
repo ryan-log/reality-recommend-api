@@ -11,5 +11,9 @@ services:
       - "9001:8080"
     environment:
       - TZ=Asia/Seoul
+      - DB_PASSWORD=${DB_PASSWORD}
+      - SKDY_USER=${SKDY_USER}
+      - SLACK_TOKEN=${SLACK_TOKEN}
+      - SLACK_CHANNEL=${SLACK_CHANNEL}
     restart: always
 
